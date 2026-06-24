@@ -176,6 +176,21 @@ class LogicTrainer:
                                   command=self._next_task)
         self.next_btn.pack(side=tk.RIGHT, padx=(5, 20))
 
+        link_frame = tk.Frame(self.root, bg="#f0f4f8")
+        link_frame.pack(fill=tk.X, padx=20, pady=(0, 8))
+        self.github_link = tk.Label(link_frame,
+                                     text="Исходный код: github.com/Gugorawu/rabota",
+                                     font=("Arial", 9),
+                                     bg="#f0f4f8", fg="#2980b9",
+                                     cursor="hand2")
+        self.github_link.pack(side=tk.RIGHT)
+        self.github_link.bind("<Button-1>",
+                              lambda e: self._open_link("https://github.com/Gugorawu/rabota"))
+
+    def _open_link(self, url):
+        import webbrowser
+        webbrowser.open(url)
+
     def _show_task(self, index):
         task = TASKS[index]
 
